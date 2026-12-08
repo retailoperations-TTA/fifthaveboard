@@ -2289,17 +2289,12 @@
      A thermometer drawn in flaps: white tube, red fill, the goal at the top.
      Units come from the Dutchie Product Sales Report uploaded in the admin and
      are kept by day, so overlapping reports never double count. Until the
-     contest is first saved in the admin, it runs on the Nov 30 to Dec 6 report. */
+     contest is set up in the admin there is no goal, so the thermometer has
+     nothing to show and the page skips itself. The SoHo board ships with a
+     seeded week here; this board starts empty so it never shows another
+     store's numbers. */
   var CONTEST_BRANDS = [['camino', 'Camino'], ['lost', 'Lost Farm'], ['kiva', 'Kiva']];
-  var CONTEST_SEED = {
-    title: 'Kiva Camino Lost Farm', goal: 1860,
-    days: {
-      '2026-11-30': { camino: 33, lost: 6, kiva: 4 }, '2026-12-01': { camino: 56, lost: 11, kiva: 0 },
-      '2026-12-02': { camino: 63, lost: 12, kiva: 2 }, '2026-12-03': { camino: 79, lost: 11, kiva: 3 },
-      '2026-12-04': { camino: 95, lost: 10, kiva: 0 }, '2026-12-05': { camino: 63, lost: 7, kiva: 1 },
-      '2026-12-06': { camino: 47, lost: 7, kiva: 1 }
-    }
-  };
+  var CONTEST_SEED = { title: 'Brand Contest', goal: 0, days: {} };
   function contestData() {
     var c = DATA.contest;
     return c && typeof c === 'object' ? c : CONTEST_SEED;
